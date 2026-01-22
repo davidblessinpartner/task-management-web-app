@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f8;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background-color: #4f46e5;
+      color: #fff;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Container */
+    .container {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* Add Task Form */
+    .task-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background-color: #fff;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .task-form input,
+    .task-form select {
+      padding: 0.8rem;
+      flex: 1;
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .task-form button {
+      background-color: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .task-form button:hover {
+      background-color: #3730a3;
+    }
+
+    /* Task List */
+    .task-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .task-card {
+      background-color: #fff;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .task-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .task-card p {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      color: #555;
+    }
+
+    .task-card .priority {
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+
+    .priority-high {
+      background-color: #ef4444;
+    }
+
+    .priority-medium {
+      background-color: #f59e0b;
+    }
+
+    .priority-low {
+      background-color: #10b981;
+    }
+
+    /* Card Buttons */
+    .task-card .actions {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .task-card button {
+      background-color: #ddd;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .task-card button:hover {
+      background-color: #bbb;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #4f46e5;
+      color: #fff;
+      margin-top: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      .task-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Task Management</h1>
+    <p>Organize your tasks efficiently</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Add Task Form -->
+    <form class="task-form" id="taskForm">
+      <input type="text" id="taskTitle" placeholder="Task Title" required>
+      <input type="text" id="taskDesc" placeholder="Task Description" required>
+      <select id="taskPriority" required>
+        <option value="">Select Priority</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <!-- Task List -->
+    <div class="task-list" id="taskList">
+      <!-- Tasks will appear here dynamically -->
+    </div>
+
+  </div>
+
+  <footer>&copy; 2026 David. All rights reserved.</footer>
+
+  <script>
+    const taskForm = document.getElementById('taskForm');
+    const taskList = document.getElementById('taskList');
+
+    // Load tasks from localStorage
+    const savedTasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    savedTasks.forEach(task => createTaskCard(task));
+
+    taskForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const title = document.getElementById('taskTitle').value.trim();
+      const desc = document.getElementById('taskDesc').value.trim();
+      const priority = document.getElementById('taskPriority').value;
+      if (!title || !desc || !priority) return;
+
+      const task = { title, desc, priority };
+      savedTasks.push(task);
+      localStorage.setItem('tasks', JSON.stringify(savedTasks));
+
+      createTaskCard(task);
+      taskForm.reset();
+    });
+
+    function createTaskCard(task) {
+      const card = document.createElement('div');
+      card.className = 'task-card';
+      card.innerHTML = `
+        <h3>${task.title}</h3>
+        <p>${task.desc}</p>
+        <span class="priority priority-${task.priority}">${task.priority.toUpperCase()}</span>
+        <div class="actions">
+          <button class="edit-btn">Edit</button>
+          <button class="delete-btn">Delete</button>
+        </div>
+      `;
+      taskList.appendChild(card);
+
+      // Delete task
+      card.querySelector('.delete-btn').addEventListener('click', () => {
+        const index = savedTasks.indexOf(task);
+        if (index > -1) savedTasks.splice(index, 1);
+        localStorage.setItem('tasks', JSON.stringify(savedTasks));
+        card.remove();
+      });
+
+      // Edit task
+      card.querySelector('.edit-btn').addEventListener('click', () => {
+        document.getElementById('taskTitle').value = task.title;
+        document.getElementById('taskDesc').value = task.desc;
+        document.getElementById('taskPriority').value = task.priority;
+        const index = savedTasks.indexOf(task);
+        if (index > -1) savedTasks.splice(index, 1);
+        localStorage.setItem('tasks', JSON.stringify(savedTasks));
+        card.remove();
+      });
+    }
+  </script>
+
+</body>
+
+</html>
