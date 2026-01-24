@@ -37,13 +37,14 @@ async function loadTasks() {
     const actions = document.createElement("div");
     actions.className = "actions";
 
+    // ✅ EDIT (normal edit & save)
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
     editBtn.onclick = async () => {
       const newTitle = prompt("Edit task", task.title);
-      if (!newTitle) return;
+      if (!newTitle || newTitle.trim() === "") return;
 
-      await fetch(`${API}/${task.id}`, {
+      await fetch(`${API}/${task._id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: newTitle })
@@ -52,10 +53,14 @@ async function loadTasks() {
       loadTasks();
     };
 
+    // ✅ DELETE (delete only selected task)
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
     deleteBtn.onclick = async () => {
-      await fetch(`${API}/${task.id}`, { method: "DELETE" });
+      await fetch(`${API}/${task._id}`, {
+        method: "DELETE"
+      });
+
       loadTasks();
     };
 
