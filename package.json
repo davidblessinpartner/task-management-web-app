@@ -1,0 +1,26 @@
+{
+  "name": "david-task-management",
+  "version": "1.0.0",
+  "description": "A full-stack task management web application built to demonstrate practical frontend and backend development skills, REST API concepts, and scalable application structure.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidblessinpartner/David-Task-Management.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/davidblessinpartner/David-Task-Management/issues"
+  },
+  "homepage": "https://github.com/davidblessinpartner/David-Task-Management#readme",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
